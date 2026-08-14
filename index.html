@@ -1,661 +1,279 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pablo Durán López | Ciencia de Datos</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    scroll-behavior:smooth;
-}
-
-body{
-    font-family:'Inter',sans-serif;
-    background:#fafafa;
-    color:#222;
-    line-height:1.7;
-}
-
-/* ===== Navegación ===== */
-header{
-    background:rgba(255,255,255,.95);
-    backdrop-filter:blur(8px);
-    box-shadow:0 2px 10px rgba(0,0,0,.06);
-    position:fixed;
-    width:100%;
-    top:0;
-    z-index:100;
-}
-
-nav{
-    width:90%;
-    max-width:1200px;
-    margin:auto;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:20px 0;
-}
-
-nav h2{
-    color:#0F3D91;
-    font-weight:700;
-    font-size:1.4rem;
-}
-
-nav ul{
-    list-style:none;
-    display:flex;
-    gap:30px;
-}
-
-nav a{
-    text-decoration:none;
-    color:#444;
-    font-weight:500;
-    transition:.3s;
-}
-
-nav a:hover{
-    color:#0F3D91;
-}
-
-.menu-toggle{
-    display:none;
-    background:none;
-    border:none;
-    font-size:1.8rem;
-    color:#0F3D91;
-    cursor:pointer;
-}
-
-/* ===== Hero ===== */
-.hero{
-    margin-top:110px;
-    width:90%;
-    max-width:900px;
-    margin-left:auto;
-    margin-right:auto;
-    text-align:center;
-    padding:50px 0 20px;
-}
-.hero-text .badge{
-    display:inline-block;
-    background:#eef4ff;
-    color:#0F3D91;
-    padding:6px 14px;
-    border-radius:20px;
-    font-size:.85rem;
-    font-weight:600;
-    margin-bottom:18px;
-}
-
-.hero-text h1{
-    font-size:52px;
-    line-height:1.1;
-}
-
-.hero-text h1 span{
-    color:#0F3D91;
-}
-
-.hero-text h3{
-    color:#0F3D91;
-    margin:15px 0;
-    font-weight:600;
-}
-
-.hero-text p{
-    color:#555;
-    max-width:560px;
-}
-
-
-.social-links{
-    margin-top:22px;
-    display:flex;
-    flex-wrap:wrap;
-    gap:14px;
-    justify-content:center;
-}
-
-.social-links a{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    background:white;
-    border:1px solid #e0e0e0;
-    color:#333;
-    text-decoration:none;
-    padding:8px 16px;
-    border-radius:8px;
-    font-size:.9rem;
-    font-weight:500;
-    transition:.3s;
-    box-shadow:0 2px 6px rgba(0,0,0,.05);
-}
-
-.social-links a:hover{
-    border-color:#0F3D91;
-    color:#0F3D91;
-    transform:translateY(-2px);
-}
-
-/* ===== Secciones ===== */
-section{
-    width:90%;
-    max-width:1200px;
-    margin:80px auto;
-    scroll-margin-top:90px;
-}
-
-h2{
-    margin-bottom:35px;
-    color:#0F3D91;
-    font-size:2rem;
-    position:relative;
-    display:inline-block;
-}
-
-h2::after{
-    content:"";
-    position:absolute;
-    bottom:-8px;
-    left:0;
-    width:50px;
-    height:4px;
-    background:#ffd33d;
-    border-radius:2px;
-}
-
-button, .btn{
-    margin-top:20px;
-    background:#0F3D91;
-    color:white;
-    border:none;
-    padding:12px 25px;
-    border-radius:6px;
-    cursor:pointer;
-    transition:.3s;
-    font-family:inherit;
-    font-size:1rem;
-    text-decoration:none;
-    display:inline-block;
-}
-
-button:hover, .btn:hover{
-    background:#082b67;
-    transform:translateY(-2px);
-}
-
-.education-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-    gap:30px;
-}
-
-.education-card{
-    background:white;
-    border-left:5px solid #0F3D91;
-    border-radius:8px;
-    padding:25px 30px;
-    box-shadow:0 5px 20px rgba(0,0,0,.07);
-}
-
-.education-card h3{
-    color:#0F3D91;
-    margin-bottom:4px;
-}
-
-.education-card .degree{
-    font-weight:600;
-    margin-bottom:8px;
-}
-
-.education-card .meta{
-    color:#888;
-    font-size:.9rem;
-    margin-bottom:8px;
-}
-
-.education-card .gpa{
-    color:#0F3D91;
-    font-weight:600;
-}
-
-.cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-    gap:30px;
-}
-
-.card{
-    background:white;
-    border-radius:12px;
-    padding:30px;
-    box-shadow:0 5px 20px rgba(0,0,0,.07);
-    transition:.3s;
-    display:flex;
-    flex-direction:column;
-}
-
-.card:hover{
-    transform:translateY(-5px);
-    box-shadow:0 10px 30px rgba(0,0,0,.12);
-}
-
-.card .tag{
-    align-self:flex-start;
-    background:#eef4ff;
-    color:#0F3D91;
-    font-size:.75rem;
-    font-weight:600;
-    padding:4px 10px;
-    border-radius:15px;
-    margin-bottom:15px;
-}
-
-.card h3{
-    margin-bottom:12px;
-    color:#0F3D91;
-}
-
-.card p{
-    color:#666;
-    flex:1;
-}
-
-.card ul{
-    margin:12px 0 0 18px;
-    color:#555;
-    font-size:.92rem;
-}
-
-.card .links{
-    margin-top:18px;
-    display:flex;
-    gap:10px;
-    flex-wrap:wrap;
-}
-
-.card .links a{
-    font-size:.85rem;
-    color:#0F3D91;
-    text-decoration:none;
-    font-weight:600;
-}
-
-.card .links a:hover{
-    text-decoration:underline;
-}
-
-.skills{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:25px;
-}
-
-.skill-category{
-    background:white;
-    border-radius:10px;
-    padding:25px;
-    box-shadow:0 5px 20px rgba(0,0,0,.07);
-}
-
-.skill-category h3{
-    color:#0F3D91;
-    margin-bottom:15px;
-    font-size:1.1rem;
-}
-
-.skill-category .item{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-    margin-bottom:8px;
-}
-
-.pill{
-    background:#f0f2f5;
-    color:#333;
-    padding:5px 12px;
-    border-radius:15px;
-    font-size:.83rem;
-}
-
-.achievements{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-    gap:20px;
-}
-
-.achievement{
-    background:white;
-    border-radius:10px;
-    padding:20px 25px;
-    box-shadow:0 5px 20px rgba(0,0,0,.07);
-    border-left:4px solid #ffd33d;
-}
-
-.achievement strong{
-    color:#0F3D91;
-}
-
-.achievement p{
-    color:#555;
-    margin-top:4px;
-    font-size:.92rem;
-}
-
-.contact-info{
-    display:flex;
-    flex-direction:column;
-    gap:15px;
-    background:white;
-    border-radius:12px;
-    padding:35px;
-    box-shadow:0 5px 20px rgba(0,0,0,.07);
-    max-width:640px;
-}
-
-.contact-info a{
-    color:#0F3D91;
-    text-decoration:none;
-    font-weight:500;
-}
-
-.contact-info a:hover{
-    text-decoration:underline;
-}
-
-.contact-row{
-    font-size:1.05rem;
-}
-
-footer{
-    background:#0F3D91;
-    color:white;
-    text-align:center;
-    padding:40px 20px;
-}
-
-@media (max-width:760px){
-    .hero{
-        grid-template-columns:1fr;
-        text-align:center;
-        gap:30px;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PABLO DURÁN LÓPEZ // CV.TERMINAL</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Courier New', Courier, monospace;
+      background: #000;
+      color: #00ff41;
+      position: relative;
+      min-height: 100vh;
     }
-    .hero-text h1{
-        font-size:38px;
+    canvas { position: fixed; inset: 0; z-index: 0; }
+
+    .terminal {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 4vh auto;
+      background: rgba(0, 10, 0, 0.88);
+      border: 1px solid #00ff41;
+      border-radius: 8px;
+      box-shadow: 0 0 24px rgba(0, 255, 65, 0.35);
+      padding: 20px;
+      font-size: 14px;
+      line-height: 1.6;
+      max-height: 90vh;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #1f7a3d #000;
     }
-    .social-links{
-        justify-content:center;
+    .terminal::-webkit-scrollbar { width: 8px; }
+    .terminal::-webkit-scrollbar-track { background: #000; }
+    .terminal::-webkit-scrollbar-thumb { background: #1f7a3d; }
+
+    .terminal-title {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #00ff41;
+      color: #7dffa5;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: 13px;
+      position: sticky;
+      top: 0;
+      background: rgba(0, 10, 0, 0.95);
+      z-index: 2;
     }
-    nav ul{
-        display:none;
-        flex-direction:column;
-        position:absolute;
-        top:70px;
-        left:0;
-        width:100%;
-        background:white;
-        box-shadow:0 5px 15px rgba(0,0,0,.1);
-        padding:20px;
-        gap:15px;
+    .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+    .dot.red { background: #ff5f56; }
+    .dot.yellow { background: #ffbd2e; }
+    .dot.green { background: #27c93f; }
+
+    .line { margin-bottom: 6px; white-space: pre-wrap; word-break: break-word; min-height: 1.2em; }
+    .prompt { color: #ffd700; }
+    .ok { color: #00ff41; }
+    .warn { color: #ff5f56; }
+    .muted { color: #4b9e63; }
+    .cyan { color: #38e1ff; }
+    .magenta { color: #ff7ae2; }
+
+    .section {
+      margin: 18px 0 8px;
+      padding: 8px 12px;
+      border-left: 3px solid #00ff41;
+      background: rgba(0, 255, 65, 0.06);
+      font-weight: bold;
+      color: #ffd700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 13px;
     }
-    nav ul.open{
-        display:flex;
+    .sub { margin: 10px 0 4px; color: #38e1ff; font-weight: bold; }
+    .bullet { margin: 2px 0 2px 18px; }
+    .bullet::before { content: "> "; color: #00ff41; margin-left: -14px; }
+    .dim { color: #4b9e63; }
+    .link { color: #38e1ff; text-decoration: none; }
+    .link:hover { color: #fff; text-decoration: underline; }
+    .cursor { display: inline-block; width: 10px; height: 16px; background: #00ff41; animation: blink 0.8s steps(1) infinite; vertical-align: text-bottom; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .status {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px dashed #1f7a3d;
+      font-size: 13px;
+      color: #7dffa5;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      position: sticky;
+      bottom: 0;
+      background: rgba(0, 10, 0, 0.95);
     }
-    .menu-toggle{
-        display:block;
+    #clock { color: #ffd700; }
+    #net { color: #00ff41; }
+
+    @media (max-width: 640px) {
+      .terminal { margin: 2vh 10px; font-size: 12px; }
     }
-}
-</style>
+  </style>
 </head>
 <body>
+  <canvas id="rain"></canvas>
 
-<header>
-<nav>
-<h2>Pablo Durán</h2>
-<button class="menu-toggle" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
-<ul id="menu">
-<li><a href="#inicio">Inicio</a></li>
-<li><a href="#educacion">Formación</a></li>
-<li><a href="#proyectos">Proyectos</a></li>
-<li><a href="#habilidades">Habilidades</a></li>
-<li><a href="#logros">Logros</a></li>
-<li><a href="#contacto">Contacto</a></li>
-</ul>
-</nav>
-</header>
+  <div class="terminal" id="terminal">
+    <div class="terminal-title">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+      <span>&nbsp;pabloduran@cv: ~/portfolio</span>
+    </div>
+    <div id="boot"></div>
 
-<section class="hero" id="inicio">
-<div class="hero-text">
-<span class="badge">Ciencia de Datos • Machine Learning</span>
-<h1>Pablo <span>Durán</span> López</h1>
-<h3>Estudiante de Actuaría y Matemáticas</h3>
-<p>
-Estudiante de Actuaría (9.42/10) y Matemáticas (9.90/10) en la UNAM, con experiencia práctica
-implementando modelos de Machine Learning e inferencia bayesiana desde cero en Python,
-incluyendo una aplicación en producción para predicción deportiva.
-</p>
-<div class="social-links">
-<a href="mailto:oq0006.duran@gmail.com">✉️ Email</a>
-<a href="https://github.com/PabloDuranLopez" target="_blank">GitHub</a>
-<a href="https://predictorligamx.streamlit.app" target="_blank">Liga MX App</a>
-</div>
-</div>
-<div class="hero-img">
-<img src="foto.jpg" alt="Pablo Durán López">
-</div>
-</section>
+    <div class="section">Perfil Profesional</div>
+    <div class="line">
+      Estudiante de <span class="ok">Actuaría</span> y <span class="ok">Matemáticas</span> en la UNAM, con formación en estadística,
+      modelado matemático y análisis de datos. Experiencia en procesamiento de grandes volúmenes de información,
+      desarrollo de modelos estadísticos / Machine Learning y minería de bases de datos mediante <span class="ok">Python</span> y
+      <span class="ok">SQL</span>. Interés en el análisis actuarial, estadístico y financiero aplicado a problemas reales.
+    </div>
 
-<section id="educacion">
-<h2>Formación Académica</h2>
-<div class="education-grid">
-<div class="education-card">
-<h3>UNAM</h3>
-<div class="degree">Licenciatura en Actuaría</div>
-<div class="meta">Ciudad de México • 2022 - Actualidad</div>
-<div class="gpa">Promedio: 9.42 / 10</div>
-</div>
-<div class="education-card">
-<h3>UNAM</h3>
-<div class="degree">Licenciatura en Matemáticas</div>
-<div class="meta">Ciudad de México • 2025 - Actualidad</div>
-<div class="gpa">Promedio: 9.90 / 10</div>
-</div>
-</div>
-</section>
+    <div class="section">Formación Académica</div>
+    <div class="sub">UNAM — Ciudad de México</div>
+    <div class="bullet">Licenciatura en <span class="cyan">Actuaría</span> <span class="dim">· Promedio: 9.43/10 · 2022 — Actualidad</span></div>
+    <div class="bullet">Licenciatura en <span class="cyan">Matemáticas</span> <span class="dim">· Promedio: 9.90/10 · 2025 — Actualidad</span></div>
 
-<section id="proyectos">
-<h2>Proyectos</h2>
-<div class="cards">
+    <div class="section">Proyectos</div>
 
-<div class="card">
-<span class="tag">Predicción Deportiva</span>
-<h3>Sistema de Predicción Liga MX</h3>
-<p>
-Modelos probabilísticos Poisson y Dixon-Coles para predicción de partidos de fútbol,
-con estimación de fortaleza por equipo vía optimización numérica.
-</p>
-<ul>
-<li>Mercados de apuestas (1X2, Over/Under, Ambos anotan) desde la distribución conjunta</li>
-<li>Integración de datos históricos y estadísticas en vivo</li>
-<li>Aplicación desplegada y en producción</li>
-</ul>
-<div class="links">
-<a href="https://predictorligamx.streamlit.app" target="_blank">🔗 App en producción</a>
-<a href="https://github.com/PabloDuranLopez/Predictor_LigaMx" target="_blank">📁 Repositorio</a>
-</div>
-</div>
+    <div class="sub">Sistema de Predicción para la Liga MX <span class="dim">[2026]</span></div>
+    <div class="bullet">Implementación desde cero de modelos probabilísticos para predicción de partidos de fútbol.</div>
+    <div class="bullet">Estimación de parámetros por equipo mediante optimización numérica.</div>
+    <div class="bullet">Cálculo de mercados de apuestas (1X2, Over/Under, Ambos Anotan) a partir de la distribución conjunta de goles.</div>
+    <div class="bullet">Integración de datos históricos y estadísticas en vivo para actualización continua de predicciones.</div>
+    <div class="bullet">App en producción: <a class="link" href="https://predictorligamx.streamlit.app" target="_blank">predictorligamx.streamlit.app</a></div>
+    <div class="bullet">Repo: <a class="link" href="https://github.com/PabloDuranLopez/Predictor_LigaMx" target="_blank">github.com/PabloDuranLopez/Predictor_LigaMx</a></div>
 
-<div class="card">
-<span class="tag">Ciencia de Datos</span>
-<h3>Predicción de Despacho de Incidentes — C5 CDMX</h3>
-<p>
-Procesamiento de más de 2 millones de registros para predecir la necesidad de despacho
-de incidentes.
-</p>
-<ul>
-<li>Regresión Logística y XGBoost con validación cruzada robusta</li>
-<li>75% de recall con F1 de 60% en problema altamente desbalanceado</li>
-<li>Análisis explícito del trade-off precision/recall</li>
-</ul>
-</div>
+    <div class="sub">Predicción de Despacho de Incidentes — C5 Ciudad de México <span class="dim">[2026]</span></div>
+    <div class="bullet">Limpieza, transformación, análisis exploratorio e ingeniería de variables sobre más de 2 millones de registros.</div>
+    <div class="bullet">Modelos: Regresión Logística, Random Forest, XGBoost y Soft Voting para predecir necesidad de despacho.</div>
+    <div class="bullet">Evaluación mediante validación cruzada (Accuracy, Precision, Recall, F1-score, ROC-AUC).</div>
+    <div class="bullet"><span class="warn">85% de recall</span> y <span class="warn">60% F1 Score</span> en un problema altamente desbalanceado, con análisis del trade-off precision/recall.</div>
+    <div class="bullet">Repo: <a class="link" href="https://github.com/PabloDuranLopez/prediccion_despacho_incidentes_c5" target="_blank">github.com/PabloDuranLopez/prediccion_despacho_incidentes_c5</a></div>
 
-<div class="card">
-<span class="tag">Finanzas Cuantitativas</span>
-<h3>Valuación de Derivados Financieros</h3>
-<p>
-Implementación desde cero de árboles binomiales para opciones europeas, americanas y digitales.
-</p>
-<ul>
-<li>Inducción hacia atrás para precio teórico del derivado</li>
-<li>Dividendos continuos, discretos y sin dividendos</li>
-<li>Estrategias de cobertura (delta hedging) en cada nodo</li>
-</ul>
-</div>
+    <div class="sub">Clasificación de Tumores Benignos y Malignos <span class="dim">[2026]</span></div>
+    <div class="bullet">Implementación desde cero de Regresión Logística y Perceptrón, sin bibliotecas predefinidas de ML.</div>
+    <div class="bullet">Entrenamiento mediante descenso del gradiente con actualización iterativa de parámetros.</div>
+    <div class="bullet">Exactitud <span class="ok">97.37%</span>, Precision <span class="ok">98.03%</span>, Recall <span class="ok">96.34%</span>, F1-Score macro <span class="ok">97.09%</span>.</div>
 
-<div class="card">
-<span class="tag">Machine Learning</span>
-<h3>Clasificación de Tumores</h3>
-<p>
-Implementación desde cero de Regresión Logística y Perceptrón, sin bibliotecas de ML predefinidas.
-</p>
-<ul>
-<li>Descenso del gradiente construido desde cero</li>
-<li>Exactitud 97.37%, Precisión 98.03%, Recall 96.34%</li>
-<li>F1-Score macro de 97.09%</li>
-</ul>
-</div>
+    <div class="sub">Predicción de Diabetes <span class="dim">[2026]</span></div>
+    <div class="bullet">Implementación desde cero de Regresión Lineal Clásica y Bayesiana para variables clínicas.</div>
+    <div class="bullet">Estimación automática de hiperparámetros vía Bayes Empírico (Maximum Likelihood Tipo II).</div>
+    <div class="bullet">Métodos kernel no paramétricos: Nadaraya-Watson y Procesos Gaussianos.</div>
+    <div class="bullet">Comparación mediante incertidumbre predictiva y desempeño estadístico sobre dataset de Diabetes.</div>
 
-<div class="card">
-<span class="tag">Estadística Bayesiana</span>
-<h3>Predicción de Diabetes</h3>
-<p>
-Regresión lineal clásica y bayesiana para variables clínicas, con métodos kernel no paramétricos.
-</p>
-<ul>
-<li>Estimación automática de hiperparámetros vía Bayes Empírico (ML Tipo II)</li>
-<li>Nadaraya-Watson y Procesos Gaussianos</li>
-<li>Comparación por incertidumbre predictiva</li>
-</ul>
-</div>
+    <div class="section">Habilidades Técnicas</div>
+    <div class="sub">Lenguajes</div>
+    <div class="bullet"><span class="ok">Python</span> · <span class="ok">SQL</span></div>
+    <div class="sub">Bibliotecas</div>
+    <div class="bullet">NumPy · Pandas · SciPy · Scikit-Learn · Statsmodels · Matplotlib</div>
+    <div class="sub">Machine Learning</div>
+    <div class="bullet">Classification &amp; Regression Algorithms · GLM · Ensemble Learning (XGBoost, Random Forest) · Bayesian Methods &amp; Gaussian Processes · Kernel Methods · Numerical Optimization · Hyperparameter Tuning</div>
+    <div class="sub">Ciencia de Datos</div>
+    <div class="bullet">Data Cleaning · Exploratory Data Analysis · Feature Engineering · Statistical Modeling · Cross Validation · Model Evaluation</div>
+    <div class="sub">Herramientas</div>
+    <div class="bullet">Git · GitHub · Excel · Streamlit · LaTeX · VSCode · Jupyter Notebook</div>
 
-<div class="card">
-<span class="tag">ML & Ensembles</span>
-<h3>Modelos de Machine Learning</h3>
-<p>
-Amplia experiencia implementando y aplicando distintos algoritmos de aprendizaje supervisado.
-</p>
-<ul>
-<li>Random Forest, XGBoost, SVM y métodos Ensemble</li>
-<li>Redes neuronales, GLM y regresión lineal/bayesiana</li>
-<li>Métodos kernel, procesos gaussianos y optimización numérica</li>
-</ul>
-</div>
+    <div class="section">Logros Académicos</div>
+    <div class="sub">Selección Nacional de Química, México</div>
+    <div class="bullet">Representé a México en la XXV Olimpiada Iberoamericana de Química, Brasil <span class="dim">(2021) — Medalla de Plata</span></div>
+    <div class="bullet">Suplente, 53ª Olimpiada Internacional de Química (IChO), Osaka, Japón</div>
+    <div class="bullet"><span class="warn">Medalla de Oro</span> — XXX Olimpiada Nacional Mexicana de Química</div>
 
-</div>
-</section>
+    <div class="section">Idiomas</div>
+    <div class="bullet">Español <span class="dim">(Nativo)</span></div>
+    <div class="bullet">English <span class="dim">— Upper Intermediate (B2)</span></div>
 
-<section id="habilidades">
-<h2>Habilidades Técnicas</h2>
-<div class="skills">
-<div class="skill-category">
-<h3>Lenguajes</h3>
-<div class="item">
-<span class="pill">Python</span>
-<span class="pill">SQL</span>
-</div>
-<h3>Bibliotecas</h3>
-<div class="item">
-<span class="pill">NumPy</span><span class="pill">Pandas</span><span class="pill">SciPy</span>
-<span class="pill">Scikit-Learn</span><span class="pill">Statsmodels</span><span class="pill">Matplotlib</span>
-</div>
-</div>
-<div class="skill-category">
-<h3>Machine Learning</h3>
-<div class="item">
-<span class="pill">Classification & Regression</span>
-<span class="pill">Logistic</span>
-<span class="pill">Perceptron</span>
-<span class="pill">Linear/Bayesian</span>
-<span class="pill">GLM</span>
-<span class="pill">XGBoost</span>
-<span class="pill">Random Forest</span>
-<span class="pill">Ensemble Learning</span>
-<span class="pill">Bayesian Methods</span>
-<span class="pill">Gaussian Processes</span>
-<span class="pill">Kernel Methods</span>
-<span class="pill">Optimización Numérica</span>
-<span class="pill">Hyperparameter Tuning</span>
-</div>
-</div>
-<div class="skill-category">
-<h3>Ciencia de Datos</h3>
-<div class="item">
-<span class="pill">Data Cleaning</span>
-<span class="pill">EDA</span>
-<span class="pill">Feature Engineering</span>
-<span class="pill">Statistical Modeling</span>
-<span class="pill">Cross Validation</span>
-<span class="pill">Model Evaluation</span>
-</div>
-<h3>Herramientas</h3>
-<div class="item">
-<span class="pill">Git</span><span class="pill">GitHub</span><span class="pill">Excel</span>
-<span class="pill">Streamlit</span><span class="pill">LaTeX</span>
-</div>
-</div>
-</div>
-</section>
+    <div class="status">
+      <span>UPTIME: <span id="uptime">00:00:00</span></span>
+      <span>NET: <span id="net">CONNECTING...</span></span>
+      <span>HORA: <span id="clock">--:--:--</span></span>
+    </div>
+  </div>
 
-<section id="logros">
-<h2>Logros Académicos</h2>
-<div class="achievements">
-<div class="achievement">
-<strong>Medalla de Plata</strong>
-<p>Representante de México en la XXV Olimpiada Iberoamericana de Química (Brasil, 2021)</p>
-</div>
-<div class="achievement">
-<strong>Suplente — ICHO</strong>
-<p>53° Olimpiada Internacional de Química (Osaka, Japón)</p>
-</div>
-<div class="achievement">
-<strong>Medalla de Oro</strong>
-<p>XXX Olimpiada Nacional Mexicana de Química</p>
-</div>
-</div>
-<h2 style="margin-top:50px;">Idiomas</h2>
-<div class="achievements">
-<div class="achievement">
-<strong>Español</strong><p>Nativo</p>
-</div>
-<div class="achievement">
-<strong>Inglés</strong><p>B2 — Upper Intermediate</p>
-</div>
-</div>
-</section>
+  <script>
+    // ===== 1. Lluvia de letras estilo Matrix =====
+    const canvas = document.getElementById('rain');
+    const ctx = canvas.getContext('2d');
+    const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ01<>/\\{}[]+=*#&%$@';
+    let fontSize = 16;
+    let columns, drops;
 
-<section id="contacto">
-<h2>Contacto</h2>
-<div class="contact-info">
-<div class="contact-row">📍 Ciudad de México, México</div>
-<div class="contact-row">✉️ <a href="mailto:oq0006.duran@gmail.com">oq0006.duran@gmail.com</a></div>
-<div class="contact-row">📞 229 851 0898</div>
-<div class="contact-row">🐙 <a href="https://github.com/PabloDuranLopez" target="_blank">github.com/PabloDuranLopez</a></div>
-<div class="contact-row">📊 <a href="https://predictorligamx.streamlit.app" target="_blank">Predictor Liga MX — App</a></div>
-</div>
-</section>
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      fontSize = Math.max(14, Math.floor(window.innerWidth / 90));
+      columns = Math.ceil(canvas.width / fontSize);
+      drops = Array(columns).fill(1).map(() => Math.random() * -100);
+    }
+    resize();
+    window.addEventListener('resize', resize);
 
-<footer>
-© 2026 Pablo Durán López • Ciencia de Datos & Machine Learning
-</footer>
+    function drawRain() {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#00ff41';
+      ctx.font = fontSize + 'px monospace';
+      for (let i = 0; i < drops.length; i++) {
+        const char = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+      }
+      requestAnimationFrame(drawRain);
+    }
+    drawRain();
 
+    // ===== 2. Líneas de arranque (boot) =====
+    const bootEl = document.getElementById('boot');
+    const bootLines = [
+      { text: '> INICIANDO CARGA DE CV ...', cls: 'muted' },
+      { text: '[OK] Datos personales .................. RECUPERADOS', cls: 'ok' },
+      { text: '[OK] Formación académica ............... 2 TÍTULOS', cls: 'ok' },
+      { text: '[OK] Proyectos ......................... 4 ACTIVOS', cls: 'ok' },
+      { text: '[OK] Habilidades ....................... 6 ÁREAS', cls: 'ok' },
+      { text: '[OK] Logros ............................ OLIMPIADAS X3', cls: 'ok' },
+      { text: '[!] CV cifrado ......................... DESCIFRADO 100%', cls: 'warn' },
+      { text: '> Mostrando perfil de Pablo Durán López.', cls: 'ok' },
+    ];
+    function typeLine(text, cls, done) {
+      const el = document.createElement('div');
+      el.className = 'line ' + (cls || '');
+      bootEl.appendChild(el);
+      let i = 0;
+      (function tick() {
+        if (i <= text.length) { el.textContent = text.slice(0, i); i++; setTimeout(tick, 14); }
+        else { if (done) done(); }
+      })();
+    }
+    function runBoot() {
+      let idx = 0;
+      (function next() {
+        if (idx >= bootLines.length) return;
+        const line = bootLines[idx];
+        typeLine(line.text, line.cls, () => { idx++; setTimeout(next, 120); });
+      })();
+    }
+    runBoot();
+
+    // ===== 3. Barra de estado (reloj, uptime, red) =====
+    const clockEl = document.getElementById('clock');
+    const uptimeEl = document.getElementById('uptime');
+    const netEl = document.getElementById('net');
+    const start = Date.now();
+
+    setInterval(() => {
+      const now = new Date();
+      clockEl.textContent = now.toLocaleTimeString('es-MX', { hour12: false });
+      const s = Math.floor((Date.now() - start) / 1000);
+      const hh = String(Math.floor(s / 3600)).padStart(2, '0');
+      const mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      uptimeEl.textContent = `${hh}:${mm}:${ss}`;
+    }, 1000);
+
+    setInterval(() => {
+      netEl.textContent = Math.random() < 0.2 ? 'INTRUSIÓN DETECTADA' : 'ENLACE ACTIVO ✓';
+      netEl.style.color = netEl.textContent === 'INTRUSIÓN DETECTADA' ? '#ff5f56' : '#00ff41';
+    }, 3000);
+  </script>
 </body>
 </html>
